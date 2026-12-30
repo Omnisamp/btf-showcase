@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quái BTF: 13 model, 65 animation</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Xem trước animation của 13 quái BTF: đứng nghỉ, đi, hai đòn đánh và chết.">
+<meta name="theme-color" content="#232a28">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'><path fill='%23474c70' d='M0 0h8v8H0z'/><path fill='%23ffb84a' d='M1 3h2v1H1zM5 3h2v1H5z'/><path fill='%23fff' d='M2 6h1v1H2zM5 6h1v1H5z'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Grenze+Gotisch:wght@600;700&display=swap">
+<style>
+:root{color-scheme:dark;--sky:#4d5c57;--ground:#5e6d62;--lit:#f0c98a;--ink:#f6f3ea;--night:color-mix(in oklab,var(--sky) 38%,#0b0d0e);--panel:color-mix(in oklab,var(--sky) 66%,#0b0d0e);--line:color-mix(in oklab,var(--ink) 22%,transparent);--s1:8px;--s2:16px;--s3:24px;--s4:40px;--r:8px;--fast:.18s}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--night);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;transition:background-color .3s}
+h1,h2,p,ul{margin:0;padding:0}h1,h2{font-family:"Grenze Gotisch",Georgia,serif;line-height:.95}
+header{display:flex;flex-wrap:wrap;gap:4px var(--s3);align-items:baseline;padding:var(--s2) var(--s3)}
+h1{font-size:32px;font-weight:600}header p{opacity:.86}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,27vw)}
+#stage{position:relative;background:var(--ground);overflow:hidden;min-height:clamp(420px,66vh,820px)}
+#stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}#stage video.on{opacity:1}
+#big{position:absolute;inset:0;width:100%;border-radius:0;display:grid;place-items:center}#big[hidden]{display:none}#big svg{box-sizing:content-box;padding:20px;border-radius:50%;background:var(--lit);color:#1a1712;transition:transform var(--fast)}#big:hover svg{transform:scale(1.06)}#big:focus-visible{outline-offset:-6px}
+#err{position:absolute;inset:0;display:grid;place-content:center;padding:var(--s3);text-align:center}#err[hidden]{display:none}
+#panel{background:var(--panel);padding:var(--s4) var(--s3) var(--s3);display:flex;flex-direction:column;gap:var(--s3);transition:background-color .3s}
+#fam{color:var(--lit);font-weight:600}
+h2{font-size:clamp(44px,4.6vw,72px);font-weight:700;margin-top:4px;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;border-radius:var(--r);transition:background-color var(--fast)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#clips{list-style:none;display:grid;gap:2px;margin:0 calc(var(--s1)*-1.5)}
+#clips button{width:100%;text-align:left;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:0 12px;position:relative}
+#clips b{font-weight:600}#clips i{font-style:normal;opacity:.82;font-variant-numeric:tabular-nums}
+#clips small{grid-column:1/-1;font-size:14px;opacity:.86}
+#clips button:hover,#tools button:hover{background:color-mix(in oklab,var(--ink) 10%,transparent)}
+#clips button[aria-current=true]{background:color-mix(in oklab,var(--ink) 15%,transparent)}#clips button[aria-current=true] b{color:var(--lit)}
+.bar{grid-column:1/-1;position:relative;height:4px;margin-top:8px;background:var(--line);border-radius:2px;display:none}
+[aria-current=true] .bar{display:block}.bar span{position:absolute;inset:0 auto 0 0;width:0;background:var(--lit);border-radius:2px}
+.bar em{position:absolute;top:-4px;width:4px;height:12px;margin-left:-2px;background:var(--ink);border-radius:1px}
+#tools{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:auto}
+#tools button{padding:8px 14px;box-shadow:inset 0 0 0 1px var(--line);font-weight:600}
+#tools button[aria-pressed=true]{background:var(--lit);color:#1a1712;box-shadow:none}
+#key{font-size:14px;opacity:.86}#key span{display:inline-block;width:4px;height:12px;background:var(--ink);border-radius:1px;margin-right:8px;vertical-align:-1px}
+#cast{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(108px,1fr);gap:2px;overflow-x:auto;padding:2px 0 0;scrollbar-color:var(--line) transparent}
+#cast button{padding:0;border-radius:0;display:flex;flex-direction:column;background:var(--c);font-size:14px;line-height:1.2;outline-offset:-4px}
+#cast img{display:block;width:100%;height:auto;flex:none;aspect-ratio:1;object-fit:cover;opacity:.8;transition:opacity var(--fast)}#cast button:hover img,#cast [aria-current=true] img{opacity:1}
+#cast span{width:100%;flex:1;padding:10px 4px 12px;background:var(--night);text-align:center}#cast [aria-current=true] span{background:var(--lit);color:#1a1712;font-weight:600}
+@media(max-width:900px){header{padding:12px var(--s2)}main{display:contents}#stage{min-height:0;flex:none;aspect-ratio:4/3}#cast{order:1;flex:none}#panel{order:2;flex:1}#panel{padding:var(--s3) var(--s2)}h2{font-size:48px}#cast{grid-auto-columns:104px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><h1>Quái BTF</h1><p>13 model, mỗi con 5 animation. Chọn một con để xem.</p></header>
+<main><div id="stage"><video muted playsinline></video><video muted playsinline></video><button id="big" type="button" aria-label="Phát" hidden><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path fill="currentColor" d="M7 4v16l13-8z"/></svg></button><p id="err" hidden></p></div>
+<section id="panel" aria-live="off"><div><p id="fam"></p><h2 id="name"></h2></div><ul id="clips"></ul>
+<p id="key"><span></span>Vạch trắng trên thanh thời gian là lúc đòn trúng.</p>
+<div id="tools"><button id="play" type="button">Tạm dừng</button><button id="slow" type="button" aria-pressed="false">Chậm 0,3×</button><button id="auto" type="button" aria-pressed="true">Phát lần lượt</button></div></section></main>
+<nav id="cast" aria-label="Chọn model"></nav>
+<noscript><p style="padding:24px">Trang này cần JavaScript để phát video.</p></noscript>
+<script>
+const FAM={bandit:['Cướp đồng bằng','#4d5c57','#5e6d62','#f0c98a'],wolf:['Bầy sói','#474c70','#575b7c','#ffbd59'],wood:['Hộ vệ gỗ','#4b5c47','#5d6d50','#dfe27c'],straw:['Bù nhìn rơm','#3f5b78','#4f6c86','#ffc04d'],groak:['Đầm lầy','#35605a','#45726a','#ffb9a3'],slime:['Chất nhờn','#493f68','#5a4f7a','#b9f04a']};
+/*DATA*/const CAST=[{"id":"archer","name":"Bandit Archer","fam":"bandit","len":{"idle":6,"walk":1.5,"attack":1.5,"attack_1":1.4,"death":1.65},"full":{"idle":6.0,"walk":1.5,"attack":1.85,"attack_1":1.75,"death":2.55},"hit":{"attack":[0.85],"attack_1":[0.5,0.85]},"say":{"idle":"Liếc hai bên, giật thử dây cung","walk":"Vòng lặp đi","attack":"Giương cung bắn một mũi tên","attack_1":"Đâm dao rồi rạch ngược lên","death":"Ngã ngửa ra sau"}},{"id":"lead","name":"Bandit Lead","fam":"bandit","len":{"idle":6,"walk":1.5,"attack":1.5,"attack_1":1.8,"death":2.05},"full":{"idle":6.0,"walk":1.5,"attack":1.85,"attack_1":2.15,"death":2.95},"hit":{"attack":[0.6],"attack_1":[0.85]},"say":{"idle":"Bẻ cổ, nhấc rìu lên xuống","walk":"Vòng lặp đi","attack":"Quét rìu ngang một vòng rộng","attack_1":"Nhảy lên bổ rìu xuống đất","death":"Quỵ gối rồi đổ sấp"}},{"id":"werewolf","name":"Werewolf","fam":"wolf","len":{"idle":6,"walk":1.25,"attack":1,"attack_1":1.6,"death":1},"full":{"idle":6.0,"walk":1.25,"attack":1.35,"attack_1":1.95,"death":1.9},"hit":{"attack":[],"attack_1":[0.75,0.95]},"say":{"idle":"Đánh hơi rồi gầm gừ","walk":"Vòng lặp đi","attack":"Cào liền hai vuốt","attack_1":"Chồm lên vồ xuống rồi cắn","death":"Đổ sấp xuống"}},{"id":"wolf","name":"Wolf","fam":"wolf","len":{"idle":6.0,"walk":1.25,"attack":0.75,"attack_1":1.5,"death":1.8},"full":{"idle":6.0,"walk":1.25,"attack":1.1,"attack_1":1.85,"death":2.7},"hit":{"attack":[],"attack_1":[0.65]},"say":{"idle":"Ngửi đất, rũ lông, vẫy đuôi","walk":"Vòng lặp đi","attack":"Lấy đà ngoạm một cú","attack_1":"Nhảy vồ tới con mồi","death":"Khuỵu chân trước rồi đổ nghiêng"}},{"id":"groak","name":"Groak","fam":"groak","len":{"idle":2.89,"walk":0.95,"attack":0.64,"attack_1":1.7,"death":2.25},"full":{"idle":2.883,"walk":0.95,"attack":1.0,"attack_1":2.05,"death":3.15},"hit":{"attack":[],"attack_1":[1.0]},"say":{"idle":"Vòng lặp đứng","walk":"Vòng lặp đi","attack":"Quét ngọn giáo thấp","attack_1":"Quất dây thừng vào mặt","death":"Ngã ngồi rồi gục"}},{"id":"slime","name":"Slime","fam":"slime","len":{"idle":3.2,"walk":1.03,"attack":1.5,"attack_1":1.75,"death":2.4},"full":{"idle":3.2,"walk":1.033,"attack":1.85,"attack_1":2.1,"death":3.3},"hit":{"attack":[],"attack_1":[0.9]},"say":{"idle":"Vòng lặp đứng","walk":"Vòng lặp đi","attack":"Phóng thanh kiếm trong bụng ra","attack_1":"Nhảy lên đè bẹp mục tiêu","death":"Phình ra, vỡ thành vũng"}},{"id":"guard","name":"Guard","fam":"wood","len":{"idle":6,"walk":1.5,"attack":1.4,"attack_1":1.55,"death":2.25},"full":{"idle":6.0,"walk":1.5,"attack":1.75,"attack_1":1.9,"death":3.15},"hit":{"attack":[0.55],"attack_1":[0.65]},"say":{"idle":"Canh hai phía, gõ khiên","walk":"Vòng lặp đi","attack":"Đâm kiếm thẳng tới","attack_1":"Lao tới húc khiên","death":"Quỵ xuống dưới tấm khiên"}},{"id":"harvestshade","name":"Harvestshade","fam":"wood","len":{"idle":5.25,"walk":1.5,"attack":1.4,"attack_1":2.0,"death":2.35},"full":{"idle":5.25,"walk":1.5,"attack":1.75,"attack_1":2.35,"death":3.25},"hit":{"attack":[0.55],"attack_1":[0.7,0.95,1.2]},"say":{"idle":"Nghiêng đầu, mài hai lưỡi hái","walk":"Vòng lặp đi","attack":"Chém chéo cả hai lưỡi","attack_1":"Xoay ba vòng liên tiếp","death":"Giãy lên rồi đổ gục"}},{"id":"leafbow","name":"Leafbow","fam":"wood","len":{"idle":6.0,"walk":1.4,"attack":1.6,"attack_1":1.8,"death":2.05},"full":{"idle":6.0,"walk":1.4,"attack":1.95,"attack_1":2.15,"death":2.95},"hit":{"attack":[0.95],"attack_1":[0.6,0.85,1.1]},"say":{"idle":"Nâng cung lên ngắm nghía","walk":"Vòng lặp đi","attack":"Bắn một mũi tên lá","attack_1":"Bắn liền ba mũi","death":"Rụng lá rồi đổ sấp"}},{"id":"woodheller","name":"Woodheller","fam":"wood","len":{"idle":6.0,"walk":1.5,"attack":1.4,"attack_1":2.2,"death":2.4},"full":{"idle":6.0,"walk":1.5,"attack":1.75,"attack_1":2.55,"death":3.3},"hit":{"attack":[0.6],"attack_1":[1.15]},"say":{"idle":"Gõ gậy xuống đất, ngước nhìn trời","walk":"Vòng lặp đi","attack":"Bắn một cầu phép","attack_1":"Cắm gậy, mở vòng rune quanh mình","death":"Bám gậy rồi trượt ngã"}},{"id":"woodstrike","name":"Woodstrike","fam":"wood","len":{"idle":5.25,"walk":1.7,"attack":1.95,"attack_1":1.95,"death":2.5},"full":{"idle":5.25,"walk":1.7,"attack":2.3,"attack_1":2.3,"death":3.4},"hit":{"attack":[0.95],"attack_1":[0.85]},"say":{"idle":"Nhấc đại kiếm rồi thả rơi","walk":"Vòng lặp đi","attack":"Bổ đại kiếm từ trên xuống","attack_1":"Đâm lao tới","death":"Chống kiếm rồi sụp đổ"}},{"id":"strawler","name":"Strawler","fam":"straw","len":{"idle":2.27,"walk":0.95,"attack":0.61,"attack_1":1.85,"death":2.2},"full":{"idle":2.267,"walk":0.95,"attack":0.95,"attack_1":2.2,"death":3.1},"hit":{"attack":[],"attack_1":[0.95]},"say":{"idle":"Vòng lặp đứng","walk":"Vòng lặp đi","attack":"Vụt khúc gỗ qua đầu","attack_1":"Nhảy lên nện khúc gỗ xuống đất","death":"Loạng choạng rồi đổ ngửa"}},{"id":"strawshade","name":"Strawshade","fam":"straw","len":{"idle":2.61,"walk":1.23,"attack":0.67,"attack_1":1.7,"death":2.25},"full":{"idle":2.617,"walk":1.233,"attack":1.017,"attack_1":2.05,"death":3.15},"hit":{"attack":[],"attack_1":[0.65,0.85,1.05]},"say":{"idle":"Vòng lặp đứng","walk":"Vòng lặp đi","attack":"Vung móc quét ngang","attack_1":"Xoay ba vòng với cái móc","death":"Rơi đầu rồi đổ từng khúc"}}];
+const CL=['idle','walk','attack','attack_1','death'],$=i=>document.getElementById(i),V=[...document.querySelectorAll('video')],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let m,c='idle',auto=!calm,slow=false,run=!calm,cur=0,turn=0,laps=0;
+const el=()=>document.querySelector('#clips [aria-current=true]'),sec=x=>x.toFixed(2).replace(/0$/,'').replace('.',',')+' giây';
+$('cast').innerHTML=CAST.map(x=>`<button type="button" data-id="${x.id}" style="--c:${FAM[x.fam][2]}"><img src="v/${x.id}.webp" alt="" width="800" height="600"><span>${x.name}</span></button>`).join('');
+function tools(){$('big').hidden=run;$('play').textContent=run?'Tạm dừng':'Phát';$('slow').setAttribute('aria-pressed',slow);$('auto').setAttribute('aria-pressed',auto)}
+function clip(name){
+  c=name;laps=0;const mine=++turn,v=V[1-cur],old=V[cur];$('err').hidden=true;
+  for(const b of $('clips').querySelectorAll('button'))b.setAttribute('aria-current',b.dataset.c===name);
+  v.onended=v.onerror=null;v.loop=false;v.src=`v/${m.id}-${name}.mp4`;v.playbackRate=v.defaultPlaybackRate=slow?.3:1;
+  v.onloadeddata=()=>{if(mine!==turn)return;cur=1-cur;v.classList.add('on');old.classList.remove('on');old.pause();if(run)v.play().catch(()=>{run=false;tools()})};
+  v.onerror=()=>{if(mine===turn){$('err').textContent='Không tải được video này. Thử tải lại trang.';$('err').hidden=false}};
+  v.onended=()=>{if(mine!==turn||!run)return;laps++;if(auto&&laps>=(name==='walk'?3:name.startsWith('attack')?2:1))clip(CL[(CL.indexOf(name)+1)%5]);else{v.currentTime=0;v.play()}};
+  v.load();tools()
+}
+function show(id,first){
+  m=CAST.find(x=>x.id===id)||CAST[0];const f=FAM[m.fam],s=document.documentElement.style;s.setProperty('--sky',f[1]);s.setProperty('--ground',f[2]);s.setProperty('--lit',f[3]);
+  $('fam').textContent=f[0];$('name').textContent=m.name;
+  $('clips').innerHTML=CL.map(k=>`<li><button type="button" data-c="${k}"><b>${k}</b><i>${sec(m.len[k])}</i><small>${m.say[k]}</small><div class="bar"><span></span>${(m.hit[k]||[]).map(h=>`<em style="left:${h/m.full[k]*100}%"></em>`).join('')}</div></button></li>`).join('');
+  for(const b of $('cast').children){const on=b.dataset.id===m.id;b.setAttribute('aria-current',on);if(on){const n=$('cast');n.scrollTo({left:b.offsetLeft-n.offsetLeft-n.clientWidth/2+b.clientWidth/2,behavior:calm||first?'auto':'smooth'})}}
+  clip(auto?'idle':c)
+}
+$('cast').onclick=e=>{const b=e.target.closest('button');if(b){run=true;history.replaceState(null,'','#'+b.dataset.id);show(b.dataset.id);if(innerWidth<=900)$('stage').scrollIntoView({behavior:calm?'auto':'smooth'})}};
+$('clips').onclick=e=>{const b=e.target.closest('button');if(b){auto=false;run=true;clip(b.dataset.c)}};
+$('play').onclick=()=>{run=!run;run?V[cur].play():V[cur].pause();tools()};
+$('big').onclick=()=>{$('play').click();$('play').focus({preventScroll:true})};
+$('slow').onclick=()=>{slow=!slow;V.forEach(v=>v.playbackRate=v.defaultPlaybackRate=slow?.3:1);tools()};
+$('auto').onclick=()=>{auto=!auto;if(auto&&!run){run=true;V[cur].play()}tools()};
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+(function tick(){const v=V[cur],s=el()?.querySelector('.bar span');if(s&&v.duration)s.style.width=v.currentTime/v.duration*100+'%';requestAnimationFrame(tick)})();
+show(location.hash.slice(1),true);
+</script></body></html>
